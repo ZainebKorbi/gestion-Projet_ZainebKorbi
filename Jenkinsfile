@@ -32,20 +32,15 @@ pipeline {
             }
         }
 
-                stage('Analyse SonarQube') {
-            steps {
-                withSonarQubeEnv('SonarQube') {
-                    dir('backend') {
-                        sh '''
-                            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar \
-                              -Dsonar.projectKey=gestion-projet \
-                              -Dsonar.host.url=$SONAR_HOST_URL \
-                              -Dsonar.token=$SONAR_AUTH_TOKEN
-                        '''
-                    }
-                }
+            stage('Analyse SonarQube') {
+    steps {
+        withSonarQubeEnv('SonarQube') {
+            dir('backend') {
+                sh 'mvn sonar:sonar -Dsonar.projectKey=gestion-projet'
             }
         }
+    }
+}
 
         stage('Docker Build') {
             steps {

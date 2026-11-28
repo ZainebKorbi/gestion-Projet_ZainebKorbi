@@ -7,8 +7,7 @@ pipeline {
     }
 
     environment {
-        // Remplacez par votre utilisateur Docker Hub, en minuscules
-        IMAGE_NAME = 'VOTRE_USER_DOCKERHUB/nomprenom_classe_gestionprojet'
+        IMAGE_NAME = 'zainebkorbi/zainebkorbi_3acc_gestionprojet'
     }
 
     stages {
